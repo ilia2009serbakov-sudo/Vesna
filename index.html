@@ -1,0 +1,879 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7fbff">
+  <title>Центр «Весна» — Радужный</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green-dark: #073f36;
+      --green: #78a936;
+      --green-light: #eaf3c9;
+      --yellow: #f5bd32;
+      --blue: #eaf5ff;
+      --text: #143f37;
+      --white: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Nunito", sans-serif;
+      color: var(--text);
+      background: #f8fbff;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 2% 20%, #e8f4ff 0, transparent 24%),
+        linear-gradient(115deg, #fff 0%, #fbfdff 52%, #f0f8ff 100%);
+    }
+
+    /* ШАПКА */
+
+    .header {
+      position: relative;
+      z-index: 10;
+      height: 110px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(calc((100% - 1480px) / 2), 5.5%);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .logo-symbol {
+      width: 112px;
+      height: 92px;
+    }
+
+    .logo-text {
+      font-size: 23px;
+      line-height: 1.05;
+      font-weight: 900;
+      color: #073d32;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+      margin-left: auto;
+      margin-right: 95px;
+      font-size: 19px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav a {
+      transition: color .2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--green);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .social {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: transform .2s ease;
+    }
+
+    .social:hover {
+      transform: translateY(-3px);
+    }
+
+    .social.instagram {
+      background: linear-gradient(135deg, #f8d2dc, #ed4e8d);
+      color: white;
+    }
+
+    .social.vk {
+      background: #2879d8;
+      color: white;
+    }
+
+    .social svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .contact-button {
+      height: 53px;
+      padding: 0 25px;
+      border: 2px solid #9dbb72;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .contact-button:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    /* ПЕРВЫЙ ЭКРАН */
+
+    .hero {
+      position: relative;
+      min-height: 590px;
+      padding: 28px max(calc((100% - 1515px) / 2), 4.8%) 0;
+      isolation: isolate;
+    }
+
+    .hero-photo {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: 0;
+      width: 62%;
+      height: 600px;
+      object-fit: cover;
+      object-position: center center;
+      border: 0;
+      border-radius: 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.2) 8%, #000 22%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.2) 8%, #000 22%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 48%;
+      max-width: 760px;
+    }
+
+    .hero-label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 76px;
+      padding: 10px 30px;
+      margin: 0 0 14px -8px;
+      border-radius: 50px;
+      background: #e6f0bb;
+      color: #285d1f;
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .hero-label::after {
+      content: "";
+      position: absolute;
+      right: -36px;
+      top: -8px;
+      width: 48px;
+      height: 55px;
+      background:
+        linear-gradient(110deg, transparent 44%, #f3bb31 46%, #f3bb31 53%, transparent 55%) 0 0 / 12px 28px no-repeat,
+        linear-gradient(130deg, transparent 44%, #f3bb31 46%, #f3bb31 53%, transparent 55%) 17px 9px / 12px 34px no-repeat,
+        linear-gradient(90deg, transparent 44%, #f3bb31 46%, #f3bb31 53%, transparent 55%) 31px 25px / 12px 28px no-repeat;
+      transform: rotate(12deg);
+    }
+
+    h1 {
+      max-width: 760px;
+      color: var(--green-dark);
+      font-size: clamp(48px, 4.9vw, 78px);
+      line-height: .99;
+      letter-spacing: -2.5px;
+      font-weight: 1000;
+    }
+
+    h1 span {
+      display: block;
+      color: #79a93d;
+      font-size: .79em;
+      line-height: 1.08;
+      letter-spacing: -1.7px;
+    }
+
+    .yellow-underline {
+      width: 360px;
+      height: 23px;
+      margin: 12px 0 14px;
+    }
+
+    .about-title {
+      font-size: 23px;
+      line-height: 1.2;
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-width: 690px;
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 600;
+    }
+
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .check {
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: #8bc34a;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* НИЖНИЙ ИНФОРМАЦИОННЫЙ БЛОК */
+
+    .bottom-area {
+      position: relative;
+      z-index: 3;
+      min-height: 240px;
+      margin-top: 0;
+      padding: 0 4% 55px;
+    }
+
+    .info-panel {
+      position: relative;
+      width: min(1190px, 77%);
+      min-height: 166px;
+      margin-left: 0;
+      border-radius: 100px 100px 100px 100px;
+      background: #f0f7d5;
+      display: flex;
+      align-items: center;
+      padding: 25px 42px;
+      gap: 25px;
+      z-index: 2;
+    }
+
+    .heart-icon {
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+      color: #75a538;
+    }
+
+    .family-text {
+      flex: 1;
+      font-size: 25px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: #252b25;
+    }
+
+    .panel-divider {
+      width: 2px;
+      height: 120px;
+      background: #a7bb7d;
+      margin: 0 12px;
+      flex-shrink: 0;
+    }
+
+    .sport-icon {
+      width: 90px;
+      height: 72px;
+      flex-shrink: 0;
+      color: #78a936;
+    }
+
+    .sport-text {
+      width: 185px;
+      flex-shrink: 0;
+      font-size: 25px;
+      line-height: 1.25;
+      font-weight: 800;
+      color: #164b36;
+    }
+
+    .sport-text span {
+      display: block;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    /* ДЕКОР И НИЖНИЕ ВОЛНЫ */
+
+    .landscape {
+      position: absolute;
+      z-index: 1;
+      left: -3%;
+      right: -3%;
+      bottom: -30px;
+      height: 150px;
+      background: #d7e9a8;
+      clip-path: polygon(0 30%, 8% 42%, 18% 68%, 31% 76%, 44% 88%, 58% 76%, 71% 48%, 84% 31%, 100% 52%, 100% 100%, 0 100%);
+    }
+
+    .landscape::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #c6df91;
+      clip-path: polygon(0 65%, 14% 48%, 27% 68%, 42% 72%, 56% 55%, 70% 40%, 83% 18%, 100% 35%, 100% 100%, 0 100%);
+    }
+
+    .leaf-decoration {
+      position: absolute;
+      z-index: 2;
+      right: 2%;
+      bottom: 30px;
+      width: 100px;
+      height: 100px;
+      color: #8dbb45;
+    }
+
+    .star-decoration {
+      position: absolute;
+      z-index: 2;
+      right: 17%;
+      bottom: 95px;
+      color: #f3bb31;
+      font-size: 54px;
+      line-height: 1;
+    }
+
+    .small-leaf {
+      position: absolute;
+      z-index: 2;
+      left: 1%;
+      bottom: 115px;
+      width: 38px;
+      height: 50px;
+      background: #dcecb4;
+      border-radius: 100% 0 100% 0;
+      transform: rotate(-35deg);
+    }
+
+    /* АДАПТИВНОСТЬ */
+
+    @media (max-width: 1250px) {
+      .header {
+        padding-left: 4%;
+        padding-right: 4%;
+      }
+
+      .nav {
+        gap: 22px;
+        margin-right: 35px;
+      }
+
+      .logo-symbol {
+        width: 85px;
+      }
+
+      .logo-text {
+        font-size: 20px;
+      }
+
+      .hero {
+        padding-left: 4%;
+        padding-right: 4%;
+      }
+
+      .hero-content {
+        width: 53%;
+      }
+
+      .features {
+        font-size: 17px;
+      }
+
+      .family-text,
+      .sport-text {
+        font-size: 21px;
+      }
+
+      .sport-text span {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .header {
+        height: 88px;
+      }
+
+      .logo-symbol {
+        width: 65px;
+        height: 70px;
+      }
+
+      .logo {
+        gap: 9px;
+      }
+
+      .logo-text {
+        font-size: 17px;
+      }
+
+      .logo-text span {
+        font-size: 13px;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .header-actions {
+        gap: 10px;
+      }
+
+      .social {
+        width: 43px;
+        height: 43px;
+      }
+
+      .contact-button {
+        height: 44px;
+        padding: 0 15px;
+        font-size: 14px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 35px 5% 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .hero-photo {
+        position: relative;
+        order: 2;
+        top: auto;
+        right: auto;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1.55;
+        object-fit: cover;
+        margin-top: 20px;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .hero-content {
+        width: 100%;
+        max-width: 700px;
+      }
+
+      h1 {
+        font-size: clamp(43px, 8vw, 68px);
+      }
+
+      .hero-label {
+        min-height: 60px;
+        font-size: 18px;
+      }
+
+      .features {
+        font-size: 17px;
+      }
+
+      .bottom-area {
+        margin-top: 20px;
+      }
+
+      .info-panel {
+        width: 100%;
+        border-radius: 45px;
+        padding: 24px;
+        gap: 15px;
+      }
+
+      .heart-icon {
+        width: 55px;
+      }
+
+      .family-text,
+      .sport-text {
+        font-size: 17px;
+      }
+
+      .sport-text span {
+        font-size: 15px;
+      }
+
+      .sport-icon {
+        width: 55px;
+      }
+
+      .panel-divider {
+        margin: 0 5px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        height: 76px;
+      }
+
+      .logo-symbol {
+        width: 52px;
+        height: 58px;
+      }
+
+      .logo-text {
+        font-size: 15px;
+      }
+
+      .logo-text span {
+        font-size: 11px;
+      }
+
+      .social {
+        width: 36px;
+        height: 36px;
+      }
+
+      .social svg {
+        width: 23px;
+        height: 23px;
+      }
+
+      .contact-button {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 28px;
+      }
+
+      .hero-label {
+        min-height: 54px;
+        padding: 9px 17px;
+        font-size: 15px;
+        margin-left: 0;
+      }
+
+      .hero-label::after {
+        display: none;
+      }
+
+      h1 {
+        font-size: clamp(37px, 10vw, 54px);
+        letter-spacing: -1.5px;
+      }
+
+      h1 span {
+        font-size: .77em;
+        letter-spacing: -1px;
+      }
+
+      .yellow-underline {
+        width: 230px;
+        margin: 8px 0 12px;
+      }
+
+      .about-title {
+        font-size: 19px;
+      }
+
+      .features {
+        gap: 9px;
+        font-size: 15px;
+      }
+
+      .features li {
+        gap: 9px;
+      }
+
+      .check {
+        width: 19px;
+        height: 19px;
+        flex-basis: 19px;
+        font-size: 13px;
+      }
+
+      .hero-photo {
+        aspect-ratio: 1.2;
+        object-position: center;
+        margin-top: 24px;
+      }
+
+      .bottom-area {
+        padding: 0 4% 45px;
+      }
+
+      .info-panel {
+        flex-wrap: wrap;
+        border-radius: 32px;
+        padding: 22px 18px;
+        gap: 12px;
+      }
+
+      .heart-icon {
+        width: 48px;
+        height: 48px;
+      }
+
+      .family-text {
+        flex-basis: calc(100% - 65px);
+        font-size: 16px;
+      }
+
+      .panel-divider {
+        width: 100%;
+        height: 1px;
+        margin: 5px 0;
+      }
+
+      .sport-icon {
+        width: 55px;
+        height: 48px;
+      }
+
+      .sport-text {
+        width: auto;
+        font-size: 18px;
+      }
+
+      .sport-text span {
+        display: inline;
+        font-size: 16px;
+      }
+
+      .landscape {
+        height: 100px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <header class="header">
+      <a href="#" class="logo" aria-label="Центр Весна">
+        <svg class="logo-symbol" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M58 91C57 72 57 57 57 39" stroke="#245B36" stroke-width="5" stroke-linecap="round"/>
+          <path d="M58 67C43 51 31 44 20 34" stroke="#245B36" stroke-width="4" stroke-linecap="round"/>
+          <path d="M58 60C72 47 83 36 94 24" stroke="#245B36" stroke-width="4" stroke-linecap="round"/>
+          <path d="M54 31C44 19 48 8 58 2C70 13 68 23 58 34" fill="#76AD3C"/>
+          <path d="M34 38C18 36 12 26 16 15C30 15 38 25 38 37" fill="#79B442"/>
+          <path d="M78 36C79 20 90 13 101 17C102 31 92 39 78 40" fill="#8DBD40"/>
+          <path d="M43 18C33 8 35 1 43 0C53 7 52 15 46 21" fill="#4B963E"/>
+          <path d="M68 19C69 7 78 1 86 5C86 16 79 23 69 24" fill="#A2C94A"/>
+          <circle cx="27" cy="57" r="10" fill="#E8A72C"/>
+          <circle cx="88" cy="53" r="10" fill="#F2B72C"/>
+          <path d="M27 67C17 68 12 77 13 88C24 91 34 85 36 75" fill="#E6A52C"/>
+          <path d="M88 63C99 65 105 74 103 86C92 90 82 82 80 72" fill="#E6B12D"/>
+          <path d="M44 56C35 48 25 51 24 61C25 72 37 78 44 68" fill="#F0B42F"/>
+          <path d="M72 55C81 48 91 52 91 62C89 73 78 78 71 68" fill="#F0B42F"/>
+          <path d="M57 39C47 30 39 34 40 44C43 54 54 58 59 49" fill="#4C963C"/>
+          <path d="M59 39C67 30 77 33 76 43C73 53 63 58 58 49" fill="#4C963C"/>
+        </svg>
+
+        <div class="logo-text">
+          Центр
+          <br>«Весна»
+          <span>в Радужном</span>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#about">О центре</a>
+        <a href="#directions">Направления</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="social instagram"
+           href="https://www.instagram.com/vesna_raduzniy/"
+           target="_blank" rel="noopener"
+           aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+
+        <a class="social vk"
+           href="https://vk.ru/tsentrvesna"
+           target="_blank" rel="noopener"
+           aria-label="ВКонтакте">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3.5 7.5h3.2c.2 3.8 1.8 5.4 3.1 5.8V7.5h3v3.3c1.3-.1 2.6-1.6 3.1-3.3h3.1c-.3 2.1-1.9 3.8-3 4.5 1.1.5 3 2 3.6 4.5h-3.4c-.6-1.6-1.8-2.9-3.4-3v3h-.5c-5.3 0-8.3-3.7-8.8-9z"/>
+          </svg>
+        </a>
+
+        <a class="contact-button" href="https://vk.ru/tsentrvesna" target="_blank" rel="noopener">
+          Связаться с нами
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+
+        <img
+          class="hero-photo"
+          src="vesna-children.webp"
+          alt="Дети в центре развития Весна"
+        >
+
+        <div class="hero-content">
+
+          <div class="hero-label">
+            Первый центр детского<br>
+            дополнительного образования в Радужном
+          </div>
+
+          <h1>
+            Центр «Весна» —
+            <span>это развитие, вдохновение<br>и новые возможности!</span>
+          </h1>
+
+          <svg class="yellow-underline" viewBox="0 0 360 24" fill="none">
+            <path d="M3 16C88 -2 245 -1 355 19"
+                  stroke="#F2BB2E" stroke-width="8"
+                  stroke-linecap="round"/>
+          </svg>
+
+          <div class="about-title">Центр «Весна» — это:</div>
+
+          <ul class="features" id="directions">
+            <li>
+              <span class="check">✓</span>
+              <span>собственная концепция центра дополнительного образования в Радужном;</span>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <span>интеллектуальное, творческое и физическое развития ребенка;</span>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <span>профессиональные преподаватели с опытом;</span>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <span>традиционные и инновационные методики обучения;</span>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <span>индивидуальный подход и расписание.</span>
+            </li>
+          </ul>
+
+        </div>
+      </section>
+
+      <section class="bottom-area" id="advantages">
+
+        <div class="info-panel">
+
+          <svg class="heart-icon" viewBox="0 0 90 90" fill="none">
+            <path d="M45 77C36 68 9 49 9 29C9 9 35 5 45 27C55 5 81 9 81 29C81 49 54 68 45 77Z"
+                  stroke="currentColor" stroke-width="6"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <p class="family-text">
+            Нас любят дети всех возрастов, потому что
+            мы говорим с ними на одном языке и создаем
+            семейную атмосферу, где все хотят получать знания!
+          </p>
+
+          <div class="panel-divider"></div>
+
+          <svg class="sport-icon" viewBox="0 0 100 75" fill="none">
+            <path d="M13 30V45M22 22V53M31 29V46M69 29V46M78 22V53M87 30V45"
+                  stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+            <path d="M5 38H95" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+            <path d="M40 25V51M60 25V51" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+
+          <div class="sport-text">
+            Спортивные услуги
+            <span>для взрослых</span>
+          </div>
+
+        </div>
+
+        <div class="small-leaf"></div>
+        <div class="star-decoration">☆</div>
+
+        <svg class="leaf-decoration" viewBox="0 0 100 100" fill="none">
+          <path d="M48 91C44 65 47 38 59 9" stroke="#79A83B" stroke-width="5" stroke-linecap="round"/>
+          <path d="M52 56C27 56 13 38 16 18C38 18 53 32 52 56Z" fill="#8FBD4B"/>
+          <path d="M55 38C58 17 75 7 91 13C88 35 73 45 55 38Z" fill="#8FBD4B"/>
+          <path d="M48 78C23 78 9 63 10 46C31 44 47 58 48 78Z" fill="#A2C85B"/>
+          <path d="M52 72C59 50 76 43 93 50C89 70 72 81 52 72Z" fill="#A2C85B"/>
+        </svg>
+
+        <div class="landscape"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
